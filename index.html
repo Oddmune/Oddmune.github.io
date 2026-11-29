@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mingyeom Song | Technical Designer</title>
+  <title>Ellie (Mingyeom) Song | Technical Designer</title>
   <link rel="icon" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,8 @@
 
   <!-- ===== AUTO CAROUSEL: project title images, full page width (changes every 4 s) ===== -->
   <!-- To add a project: copy one <a class="home-slide"> block -->
+  <!-- LATER: replace this whole carousel with a demo reel video:
+       <video class="home-reel" src="assets/video/reel.mp4" poster="assets/images/reel_poster.jpg" autoplay muted loop playsinline></video> -->
   <div class="carousel home-carousel" data-autoplay="4000" aria-label="Project images">
     <div class="carousel-track">
         <a class="home-slide" href="projects/smorge.html">
@@ -35,6 +37,11 @@
         </a>
     </div>
   </div>
+
+  <!-- ===== ONE-LINE STATEMENT ===== -->
+  <section class="wrap statement">
+    <p>I build gameplay systems and Unity tools that let designers work without code.</p>
+  </section>
 
   <main class="wrap home-after-carousel">
     <!-- ===== SELECTED PROJECTS (newest first) ===== -->
@@ -72,18 +79,53 @@
             <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Systems</span><span class="tag">Level Design</span></div>
           </div>
         </a>
-        <a class="card" href="projects/cocktail-hour.html">
-          <div class="card-img">
-            <img src="https://imported-rubidium-c25.notion.site/image/https%3A%2F%2Fprod-files-secure.s3.us-west-2.amazonaws.com%2Fdf426fa9-315c-4c07-b8cd-92ef2da301ff%2Fa1e92aa5-930b-49e7-8b7a-ba250b2f693b%2F%25EC%258B%259C%25EC%259E%2591%25ED%2599%2594%25EB%25A9%25B4_%25EB%25B0%25B0%25EA%25B2%25BD-01-01.jpg?table=block&amp;id=e4b9f7b2-e26b-431c-a93d-dc04beceef03&amp;spaceId=df426fa9-315c-4c07-b8cd-92ef2da301ff&amp;width=2000&amp;userId=&amp;cache=v2" alt="Cocktail Hour" loading="lazy" onerror="this.onerror=null;this.src='assets/images/ch_exhibit_0.jpg'">
+      </div>
+    </section>
+
+    <!-- ===== TOOLS & SYSTEMS: proof of technical design work ===== -->
+    <!-- Each tile = one tool or system. Put a short GIF / screenshot of it working in the Unity editor. -->
+    <section class="home-section" id="tools">
+      <div class="section-title">
+        <h2>Tools &amp; Systems</h2>
+        <p>Things I built so my team could work faster</p>
+      </div>
+      <div class="tools-grid">
+        <div class="tool">
+          <!-- TODO: replace with <img src="assets/images/tool_placement.gif" alt="Mallow placement tool"> -->
+          <div class="tool-media"><div class="slide-placeholder">GIF: placement tool in the Inspector</div></div>
+          <div class="tool-body">
+            <h3>Preset Placement Tool</h3>
+            <p>Level designers place pre-set Mallow characters in a level without touching code.</p>
+            <div class="tool-links"><a href="projects/smorge.html">S'MORGE &rarr;</a><!-- <a href="GITHUB-LINK" target="_blank" rel="noopener">Code</a> --></div>
           </div>
-          <div class="card-body">
-            <p class="card-context">Kyung Hee · Course Project · 2023</p>
-            <h3>Cocktail Hour</h3>
-            <p class="card-role">Lead Game Designer</p>
-            <p>A humorous tycoon game set in a space-station cocktail bar. Designed the tycoon rules, taste parameters, and rating system.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Pygame</span><span class="tag">Systems Design</span></div>
+        </div>
+        <div class="tool">
+          <!-- TODO: replace with a GIF -->
+          <div class="tool-media"><div class="slide-placeholder">GIF: tutorial trigger setup</div></div>
+          <div class="tool-body">
+            <h3>Tutorial Trigger Prefabs</h3>
+            <p>Drag-and-drop triggers that start tutorial moments and dialogue, set up in the Inspector.</p>
+            <div class="tool-links"><a href="projects/smorge.html">S'MORGE &rarr;</a></div>
           </div>
-        </a>
+        </div>
+        <div class="tool">
+          <!-- TODO: replace with a GIF -->
+          <div class="tool-media"><div class="slide-placeholder">GIF: tuning sliders in play mode</div></div>
+          <div class="tool-body">
+            <h3>Movement Tuning Sliders</h3>
+            <p>Speed and jump values exposed as sliders so designers can tune the feel themselves.</p>
+            <div class="tool-links"><a href="projects/smorge.html">S'MORGE &rarr;</a></div>
+          </div>
+        </div>
+        <div class="tool">
+          <!-- TODO: replace with a GIF -->
+          <div class="tool-media"><div class="slide-placeholder">GIF: Mallow AI states</div></div>
+          <div class="tool-body">
+            <h3>Ally AI States</h3>
+            <p>State-based AI for the Mallow characters, hooked up to animators and expressions.</p>
+            <div class="tool-links"><a href="projects/smorge.html">S'MORGE &rarr;</a></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>

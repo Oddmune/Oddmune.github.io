@@ -3,16 +3,18 @@
    The header and footer on every page are built from these values.
    ===================================================================== */
 const SITE = {
-  name: "Mingyeom Song",
+  name: "Ellie (Mingyeom) Song",
   role: "Technical Designer",
+  roleDetail: "Technical Designer · Unity / C#",
+  status: "Open to work · Vancouver, BC · Open work permit from early 2027",
+  statusShort: "Open to work · Vancouver, BC",       // shown on phones
   email: "oddmune@gmail.com",
   resume: "assets/docs/MingyeomSong_Resume.pdf",
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/mingyeom-song-7aa125350/", icon: "linkedin" },
     { label: "GitHub",   url: "https://github.com/oddmune",                          icon: "github" },
     { label: "itch.io",  url: "https://odd-mune.itch.io/",                           icon: "game" },
-    // TODO: paste your VFS ECO portfolio link below (replace the "#")
-    { label: "ECO",      url: "#",                                                   icon: "folder" },
+    { label: "ECO",      url: "https://welcome.vfs.com/creative/@gd82mingyeom",       icon: "folder" },
   ],
   nav: [
     { label: "Home",     href: "index.html",    key: "home" },
@@ -58,7 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="wrap header-inner">
         <a class="brand" href="${root}index.html">
           <span class="brand-name">${SITE.name}</span>
-          <span class="brand-role">${SITE.role}</span>
+          <span class="brand-role">${SITE.roleDetail}</span>
+          <span class="brand-status"><span class="status-dot"></span><span class="status-long">${SITE.status}</span><span class="status-short">${SITE.statusShort}</span></span>
         </a>
         <div class="header-right">
           <nav class="main-nav" aria-label="Main">
@@ -88,7 +91,37 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.querySelectorAll(".carousel").forEach(setupCarousel);
+  setupPageNav();
 });
+
+/* ---------- project page section nav: keeps it under the header + highlights the current section ---------- */
+function setupPageNav() {
+  const header = document.getElementById("site-header");
+  const setH = () => document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  // hide the green "open to work" line after scrolling down a little
+  const onHeaderScroll = () => {
+    document.body.classList.toggle("scrolled", window.scrollY > 40);
+    setH();
+  };
+  window.addEventListener("scroll", onHeaderScroll, { passive: true });
+  header.addEventListener("transitionend", setH);
+  window.addEventListener("resize", setH);
+  onHeaderScroll();
+
+  const nav = document.querySelector(".page-nav");
+  if (!nav) return;
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const onScroll = () => {
+    const y = window.scrollY + header.offsetHeight + nav.offsetHeight + 60;
+    let current = sections[0];
+    sections.forEach(s => { if (s.offsetTop <= y) current = s; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1];
+    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current.id));
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
 
 /* ---------- image carousel: infinite loop, arrows, dots, swipe, keyboard ----------
    Add data-autoplay="4000" to a .carousel to make it change by itself (milliseconds). */

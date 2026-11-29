@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IMYMIMINE | Mingyeom Song</title>
+  <title>IMYMIMINE | Ellie (Mingyeom) Song</title>
   <link rel="icon" href="../assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,16 @@
     </div>
   </section>
 
+  <!-- ===== SECTION NAV (sticks under the header) ===== -->
+  <nav class="page-nav" aria-label="Project sections">
+    <div class="wrap">
+      <a href="#summary">Summary</a>
+      <a href="#accomplishments">Accomplishments</a>
+      <a href="#what-i-did">What I Did</a>
+      <a href="#postmortem">Postmortem</a>
+    </div>
+  </nav>
+
   <main class="wrap">
     <!-- ===== 2. IMAGE CAROUSEL ===== -->
     <div class="carousel" aria-label="IMYMIMINE images">
@@ -31,7 +41,7 @@
     </div>
 
     <!-- ===== 3. SUMMARY ===== -->
-    <section class="summary">
+    <section class="summary project-section" id="summary">
       <h2>Summary</h2>
       <span class="award">🖼️ Exhibited at ‘Trajectory’</span>
       <dl class="facts">
@@ -48,8 +58,18 @@
       </div>
     </section>
 
-    <!-- ===== 4. WHAT I DID ===== -->
-    <section class="content-section">
+    <!-- ===== 4. ACCOMPLISHMENTS: 3-4 key results ===== -->
+    <section class="content-section project-section" id="accomplishments">
+      <h2>Accomplishments</h2>
+      <ul class="accomplishments">
+        <li><strong>Exhibited at ‘Trajectory’</strong>Shown to the public as an interactive piece</li>
+        <li><strong>Sole programmer</strong>Programmed the entire game in Unity C#</li>
+        <li><strong>Branching story</strong>Multiple endings based on player choices</li>
+      </ul>
+    </section>
+
+    <!-- ===== 5. WHAT I DID: detailed breakdown ===== -->
+    <section class="content-section project-section" id="what-i-did">
       <h2>What I Did</h2>
       <div class="work-block">
         <h3>Programming (Unity / C#)</h3>
@@ -68,8 +88,8 @@
       </div>
     </section>
 
-    <!-- ===== 5. POSTMORTEM ===== -->
-    <section class="content-section">
+    <!-- ===== 6. POSTMORTEM ===== -->
+    <section class="content-section project-section" id="postmortem">
       <h2>Postmortem</h2>
       <div class="postmortem">
         <div class="pm-card pm-good">
