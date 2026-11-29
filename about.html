@@ -13,65 +13,113 @@
 <body data-root="" data-page="about">
   <header id="site-header"></header>
 
-  <main class="wrap">
-    <!-- ===== INTRO: who you are + links ===== -->
-    <section class="hero">
-      <p class="hero-eyebrow">Hi, I'm</p>
-      <h1>Ellie (Mingyeom) Song</h1>
-      <p class="hero-role">Technical Designer · Unity / C#</p>
-      <p class="hero-text">
-        I build <span class="hl">gameplay systems</span> and <span class="hl">Unity Inspector tools</span>
-        that let designers and artists work without code.
-      </p>
-      <div class="social-slot"></div>
-    </section>
-    <section class="about-grid">
-      <img class="about-photo" src="assets/images/profile_picture_front.jpg" alt="Ellie (Mingyeom) Song">
+  <!-- ===== ON THIS PAGE: small floating nav (side on wide screens, bar on smaller ones) ===== -->
+  <nav class="page-nav page-nav-float" aria-label="On this page">
+    <div class="wrap">
+      <span class="page-nav-title">On this page</span>
+      <a href="#intro">About</a>
+      <a href="#what-i-do">What I Do</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Education</a>
+      <a href="#games">Games I Love</a>
+      <a href="#beyond-work">Beyond Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
 
+  <main class="wrap">
+    <!-- ===== 1. INTRO: photo + who I am ===== -->
+    <section class="about-grid project-section" id="intro">
+      <img class="about-photo" src="assets/images/profile_about.jpg" alt="Ellie (Mingyeom) Song">
       <div>
-        <h2>About Me</h2>
-        <p class="about-lead">
-          I'm Ellie, a <span class="key">Technical Designer</span> based in Vancouver, BC.
-          I studied art and design at Kyung Hee University and game design at Vancouver Film School,
-          and I code in <span class="hl">Unity C#</span>.
+        <h1>Hi, I'm Ellie.</h1>
+        <p class="about-lead">I spent most of my life studying art and design, and then I fell in love with code.</p>
+        <p>
+          At university I tried everything from motion graphics to 3D animation, until a game development class pulled me in.
+          I taught myself Unity, and when I made <a href="projects/imymimine.html">IMYMIMINE</a>, a short choice-driven story game,
+          with my artist friends, I was the only one who could code. After years of making art that stayed still,
+          seeing something I built actually move and react felt like <span class="hl">creating a world with my own hands</span>.
+          I've been hooked ever since, and I grew my coding skills by taking the programmer role on several team projects.
         </p>
         <p>
-          Because I understand art, design, and programming, I like being the person who connects them:
-          turning design ideas into working systems, and building tools so my teammates can work
-          without waiting for a programmer.
+          My favorite moments in game development? When something I've struggled with for days finally works,
+          when a teammate who isn't a programmer asks me for a tool and I see them <span class="hl">actually enjoy using it</span>,
+          and when our team starts sharing its own inside jokes and memes about the game. That's when I fall in love with the team.
         </p>
-
-        <div class="focus-list">
-          <div class="focus"><strong>Gameplay Systems</strong><span>AI states, interactions, respawn, core mechanics</span></div>
-          <div class="focus"><strong>Designer Tools</strong><span>Unity Inspector tools, prefabs, tuning sliders</span></div>
-          <div class="focus"><strong>UI</strong><span>Wireframes, screen flows, HUD, implementation</span></div>
-        </div>
-
-        <h2>Skills</h2>
-        <table class="info-table">
-          <tr><th>Programming</th><td>C#, Unity Inspector tools, Yarn Spinner</td></tr>
-          <tr><th>Engines &amp; Tools</th><td>Unity, Unreal Engine, Visual Studio, Git, GitHub, Fork, Sourcetree</td></tr>
-          <tr><th>Design</th><td>Systems &amp; Level Design, Wireframing, Prototyping, Playtesting, Tuning, Documentation (Notion, Miro, FigJam)</td></tr>
-          <tr><th>Art</th><td>Photoshop, Illustrator, Premiere Pro, After Effects, Maya, Houdini</td></tr>
-          <tr><th>Languages</th><td>Korean (Native), English (Professional Working Proficiency)</td></tr>
-        </table>
-
-        <h2 style="margin-top:40px">Education</h2>
-        <table class="info-table">
-          <tr><th>2026</th><td><strong>Vancouver Film School</strong> · Game Design (graduating Dec 2026)</td></tr>
-          <tr><th>2020 – 2025</th><td><strong>Kyung Hee University</strong> · BA in Digital Contents, College of Art &amp; Design</td></tr>
-          <tr><th>2023</th><td><strong>POCU Academy</strong> · Introduction to Practical Programming (C#)</td></tr>
-        </table>
-
-        <h2 style="margin-top:40px">Awards</h2>
-        <table class="info-table">
-          <tr><th>2024</th><td>Excellence Award, Digital Contents Graduation Exhibition, Kyung Hee University</td></tr>
-          <tr><th>2021</th><td>Excellence Award, Design Marketing Support Team, Kyung Hee University</td></tr>
-        </table>
-
-        <h2 style="margin-top:40px">Contact</h2>
-        <p>Open to junior Technical Designer roles. The fastest way to reach me is <a href="mailto:oddmune@gmail.com">oddmune@gmail.com</a>.</p>
+        <p>
+          Because I've worked on both sides, as an artist and as a programmer, I want to be the
+          <span class="key">bridge between programmers and everyone else</span> on the team.
+          I can prototype simple ideas myself and build tools, like custom Inspector windows, so artists and designers can do more on their own.
+        </p>
+        <div class="social-slot"></div>
       </div>
+    </section>
+
+    <!-- ===== 2. WHAT I DO ===== -->
+    <section class="about-section project-section" id="what-i-do">
+      <h2>What I Do</h2>
+      <div class="focus-list">
+        <div class="focus"><strong>Designer Tools &amp; Workflow</strong><span>Custom Inspector tools, prefabs, and tuning sliders, so level designers and artists can build and tune the game without waiting for a programmer.</span></div>
+        <div class="focus"><strong>Gameplay Systems &amp; Prototyping</strong><span>AI states, interactions, respawn, and core mechanics in Unity C#. I build playable prototypes early and keep testing them with the team.</span></div>
+        <div class="focus"><strong>Visual Communication &amp; UI</strong><span>I bring visuals to the conversation. As a UI programmer, I made mockups, agreed on them with the artists, and built them in Unity, which made decisions much faster. In early ideation, a quick sketch gets everyone on the same page.</span></div>
+      </div>
+    </section>
+
+    <!-- ===== 3. SKILLS ===== -->
+    <section class="about-section project-section" id="skills">
+      <h2>Skills</h2>
+      <table class="info-table">
+        <tr><th>Programming</th><td>C#, Unity</td></tr>
+        <tr><th>Engines &amp; Tools</th><td>Unity, Visual Studio, Git, GitHub, Fork, Sourcetree</td></tr>
+        <tr><th>Design</th><td>Gameplay Design, Prototyping, UI Wireframing, Documentation (Notion, Miro)</td></tr>
+        <tr><th>Art</th><td>Photoshop, Illustrator</td></tr>
+        <tr class="familiar"><th>Familiar with</th><td>Unreal Engine, Maya</td></tr>
+        <tr><th>Languages</th><td>Korean (Native), English (Professional Working Proficiency)</td></tr>
+      </table>
+    </section>
+
+    <!-- ===== 4. EDUCATION (short; full details are on the Resume page) ===== -->
+    <section class="about-section project-section edu-line" id="background">
+      <h2>Education</h2>
+      <p>
+        <span><strong>Game Design</strong>, Vancouver Film School (2026)</span>
+        <span class="sep">·</span>
+        <span><strong>BA in Digital Contents</strong>, Kyung Hee University (2025)</span>
+        <a class="edu-link" href="resume.html">Full resume &rarr;</a>
+      </p>
+    </section>
+
+    <!-- ===== 5. GAMES I LOVE ===== -->
+    <section class="about-section project-section" id="games">
+      <h2>Games I Love</h2>
+      <div class="love-list">
+        <div class="love">
+          <strong>Splatoon 3</strong>
+          <p>Beyond the core gameplay, so many small things pull you into its world. Gear is both fashion and stats, so dressing up your character is part of your strategy. When the in-game clothes came out as real merch with fashion brands, I loved it as a player.</p>
+        </div>
+        <div class="love">
+          <strong>Zelda: Breath of the Wild &amp; Tears of the Kingdom</strong>
+          <p>I love how the physics systems interact with each other. And I'm a big fan of stylized, toon-shaded art over realistic graphics.</p>
+        </div>
+        <div class="love">
+          <strong>Cooking in every game</strong>
+          <p>In Don't Starve and Zelda, I spend way too much time gathering ingredients and cooking. Maybe that's why I made <a href="projects/gourmet-of-fire.html">Gourmet of Fire</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. BEYOND WORK ===== -->
+    <section class="about-section project-section" id="beyond-work">
+      <h2>Beyond Work</h2>
+      <p>I love challenges and trying new things. I joined the VFS running club and started running for the first time in my life, and in 2026 I finished the <span class="hl">Seawall Classic 10K</span> with my club.</p>
+      <p>I enjoy doing things consistently and watching myself grow. I've kept a diary since 2014, and I still write in it.</p>
+    </section>
+
+    <!-- ===== 7. CONTACT ===== -->
+    <section class="about-section contact-box project-section" id="contact">
+      <h2>Let's work together</h2>
+      <p>Open to junior Technical Designer roles · Available from early 2027 · Open work permit</p>
+      <p><a class="btn btn-primary" href="mailto:oddmune@gmail.com">oddmune@gmail.com</a></p>
     </section>
   </main>
 

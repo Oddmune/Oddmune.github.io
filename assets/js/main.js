@@ -9,12 +9,13 @@ const SITE = {
   status: "Open to work · Vancouver, BC · Open work permit from early 2027",
   statusShort: "Open to work · Vancouver, BC",       // shown on phones
   email: "oddmune@gmail.com",
+  avatar: "assets/images/profile_avatar.jpg",   // small round photo in the header
   resume: "assets/docs/MingyeomSong_Resume.pdf",
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/mingyeom-song-7aa125350/", icon: "linkedin" },
     { label: "GitHub",   url: "https://github.com/oddmune",                          icon: "github" },
     { label: "itch.io",  url: "https://odd-mune.itch.io/",                           icon: "game" },
-    { label: "ECO",      url: "https://welcome.vfs.com/creative/@gd82mingyeom",       icon: "folder" },
+    { label: "ECO",      url: "https://welcome.vfs.com/creative/@gd82mingyeom",       icon: "vfs" },
   ],
   nav: [
     { label: "Home",     href: "index.html",    key: "home" },
@@ -33,14 +34,16 @@ const ICONS = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
 };
-function icon(name) {
+function icon(name, root = "") {
+  // logo files (e.g. VFS) are drawn as a single-color mask so they match the line icons
+  if (name === "vfs") return `<span class="ico ico-mask ico-vfs" aria-hidden="true"></span>`;
   return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
 }
 
 /* ---------- builds the social buttons (used in header, footer, hero) ---------- */
 function socialButtons(root, opts = {}) {
   const links = SITE.socials.map(s =>
-    `<a class="btn-social" href="${s.url}" target="_blank" rel="noopener">${icon(s.icon)}<span>${s.label}</span></a>`
+    `<a class="btn-social" href="${s.url}" target="_blank" rel="noopener">${icon(s.icon, root)}<span>${s.label}</span></a>`
   );
   links.push(`<a class="btn-social" href="mailto:${SITE.email}">${icon("mail")}<span>Email</span></a>`);
   if (opts.resume) {
@@ -59,9 +62,12 @@ document.addEventListener("DOMContentLoaded", () => {
     header.innerHTML = `
       <div class="wrap header-inner">
         <a class="brand" href="${root}index.html">
-          <span class="brand-name">${SITE.name}</span>
-          <span class="brand-role">${SITE.roleDetail}</span>
-          <span class="brand-status"><span class="status-dot"></span><span class="status-long">${SITE.status}</span><span class="status-short">${SITE.statusShort}</span></span>
+          <img class="brand-avatar" src="${root}${SITE.avatar}" alt="">
+          <span class="brand-text">
+            <span class="brand-name">${SITE.name}</span>
+            <span class="brand-role">${SITE.roleDetail}</span>
+            <span class="brand-status"><span class="status-dot"></span><span class="status-long">${SITE.status}</span><span class="status-short">${SITE.statusShort}</span></span>
+          </span>
         </a>
         <div class="header-right">
           <nav class="main-nav" aria-label="Main">
@@ -113,7 +119,8 @@ function setupPageNav() {
   const links = [...nav.querySelectorAll("a")];
   const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   const onScroll = () => {
-    const y = window.scrollY + header.offsetHeight + nav.offsetHeight + 60;
+    const navH = getComputedStyle(nav).position === "fixed" ? 0 : nav.offsetHeight;   // side nav doesn't push content
+    const y = window.scrollY + header.offsetHeight + navH + 90;
     let current = sections[0];
     sections.forEach(s => { if (s.offsetTop <= y) current = s; });
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1];
