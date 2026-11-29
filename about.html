@@ -7,27 +7,26 @@
   <link rel="icon" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-root="" data-page="about">
   <header id="site-header"></header>
 
-  <!-- ===== ON THIS PAGE: small floating nav (side on wide screens, bar on smaller ones) ===== -->
-  <nav class="page-nav page-nav-float" aria-label="On this page">
+  <!-- ===== ON THIS PAGE: small box on the left (top bar on small screens) ===== -->
+  <nav class="page-nav page-rail" aria-label="On this page">
     <div class="wrap">
       <span class="page-nav-title">On this page</span>
       <a href="#intro">About</a>
       <a href="#what-i-do">What I Do</a>
-      <a href="#skills">Skills</a>
-      <a href="#background">Education</a>
+      <a href="#skills">Skills &amp; Education</a>
       <a href="#games">Games I Love</a>
       <a href="#beyond-work">Beyond Work</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
 
-  <main class="wrap">
+  <main class="wrap about-main">
     <!-- ===== 1. INTRO: photo + who I am ===== -->
     <section class="about-grid project-section" id="intro">
       <img class="about-photo" src="assets/images/profile_about.jpg" alt="Ellie (Mingyeom) Song">
@@ -67,7 +66,7 @@
 
     <!-- ===== 3. SKILLS ===== -->
     <section class="about-section project-section" id="skills">
-      <h2>Skills</h2>
+      <h2>Skills &amp; Education</h2>
       <table class="info-table">
         <tr><th>Programming</th><td>C#, Unity</td></tr>
         <tr><th>Engines &amp; Tools</th><td>Unity, Visual Studio, Git, GitHub, Fork, Sourcetree</td></tr>
@@ -75,45 +74,30 @@
         <tr><th>Art</th><td>Photoshop, Illustrator</td></tr>
         <tr class="familiar"><th>Familiar with</th><td>Unreal Engine, Maya</td></tr>
         <tr><th>Languages</th><td>Korean (Native), English (Professional Working Proficiency)</td></tr>
+        <tr><th>Education</th><td>Game Design, Vancouver Film School (2026)<br>BA in Digital Contents, Kyung Hee University (2025)
+          <a class="edu-link" href="resume.html">Full resume &rarr;</a></td></tr>
       </table>
     </section>
 
-    <!-- ===== 4. EDUCATION (short; full details are on the Resume page) ===== -->
-    <section class="about-section project-section edu-line" id="background">
-      <h2>Education</h2>
-      <p>
-        <span><strong>Game Design</strong>, Vancouver Film School (2026)</span>
-        <span class="sep">·</span>
-        <span><strong>BA in Digital Contents</strong>, Kyung Hee University (2025)</span>
-        <a class="edu-link" href="resume.html">Full resume &rarr;</a>
-      </p>
-    </section>
-
-    <!-- ===== 5. GAMES I LOVE ===== -->
-    <section class="about-section project-section" id="games">
-      <h2>Games I Love</h2>
-      <div class="love-list">
-        <div class="love">
-          <strong>Splatoon 3</strong>
-          <p>Beyond the core gameplay, so many small things pull you into its world. Gear is both fashion and stats, so dressing up your character is part of your strategy. When the in-game clothes came out as real merch with fashion brands, I loved it as a player.</p>
-        </div>
-        <div class="love">
-          <strong>Zelda: Breath of the Wild &amp; Tears of the Kingdom</strong>
-          <p>I love how the physics systems interact with each other. And I'm a big fan of stylized, toon-shaded art over realistic graphics.</p>
-        </div>
-        <div class="love">
-          <strong>Cooking in every game</strong>
-          <p>In Don't Starve and Zelda, I spend way too much time gathering ingredients and cooking. Maybe that's why I made <a href="projects/gourmet-of-fire.html">Gourmet of Fire</a>.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 6. BEYOND WORK ===== -->
-    <section class="about-section project-section" id="beyond-work">
-      <h2>Beyond Work</h2>
-      <p>I love challenges and trying new things. I joined the VFS running club and started running for the first time in my life, and in 2026 I finished the <span class="hl">Seawall Classic 10K</span> with my club.</p>
-      <p>I enjoy doing things consistently and watching myself grow. I've kept a diary since 2014, and I still write in it.</p>
-    </section>
+    <!-- ===== 5. GAMES I LOVE + BEYOND WORK (side by side) ===== -->
+    <div class="about-section personal-row">
+      <section class="project-section" id="games">
+        <h2>Games I Love</h2>
+        <ul class="love-list">
+          <li><strong>Splatoon 3</strong>
+            Beyond the core gameplay, so many small things pull you into its world. Gear is both fashion and stats, so dressing up your character is part of your strategy. When the in-game clothes came out as real merch with fashion brands, I loved it as a player.</li>
+          <li><strong>Zelda: Breath of the Wild &amp; Tears of the Kingdom</strong>
+            I love how the physics systems interact with each other. And I'm a big fan of stylized, toon-shaded art over realistic graphics.</li>
+          <li><strong>Cooking in every game</strong>
+            In Don't Starve and Zelda, I spend way too much time gathering ingredients and cooking. Maybe that's why I made <a href="projects/gourmet-of-fire.html">Gourmet of Fire</a>.</li>
+        </ul>
+      </section>
+      <section class="project-section" id="beyond-work">
+        <h2>Beyond Work</h2>
+        <p>I love challenges and trying new things. I joined the VFS running club and started running for the first time in my life, and in 2026 I finished the <span class="hl">Seawall Classic 10K</span> with my club.</p>
+        <p>I enjoy doing things consistently and watching myself grow. I've kept a diary since 2014, and I still write in it.</p>
+      </section>
+    </div>
 
     <!-- ===== 7. CONTACT ===== -->
     <section class="about-section contact-box project-section" id="contact">

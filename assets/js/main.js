@@ -124,7 +124,11 @@ function setupPageNav() {
     let current = sections[0];
     sections.forEach(s => { if (s.offsetTop <= y) current = s; });
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1];
-    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current.id));
+    // sections placed side by side (same top) light up together
+    links.forEach(a => {
+      const s = document.querySelector(a.getAttribute("href"));
+      a.classList.toggle("active", !!s && s.offsetTop === current.offsetTop);
+    });
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
