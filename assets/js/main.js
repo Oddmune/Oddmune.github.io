@@ -12,7 +12,7 @@ const SITE = {
   avatar: "assets/images/profile_avatar.jpg",   // small round photo in the header
   resume: "assets/docs/MingyeomSong_Resume.pdf",
   socials: [
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/mingyeom-song-7aa125350/", icon: "linkedin" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/ellie-song-7aa125350/", icon: "linkedin" },
     { label: "GitHub",   url: "https://github.com/oddmune",                          icon: "github" },
     { label: "itch.io",  url: "https://odd-mune.itch.io/",                           icon: "game" },
     { label: "ECO",      url: "https://welcome.vfs.com/creative/@gd82mingyeom",       icon: "vfs" },

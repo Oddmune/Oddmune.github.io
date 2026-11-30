@@ -448,3 +448,47 @@ body.scrolled .brand-status { max-height: 0; opacity: 0; margin-top: -3px; }
 }
 @media (max-width: 999px) { .page-rail a.sub { display: none; } }   /* small screens: groups only */
 .group-title { scroll-margin-top: calc(var(--header-h, 64px) + 70px); }
+
+/* =====================================================================
+   PROJECT DETAIL PAGES — calm, editorial look (no boxes, no emojis)
+   ===================================================================== */
+.project-hero { padding-top: 40px; }
+.project-hero .back-link { color: var(--muted); font-size: .88rem; }
+.project-hero .back-link:hover { color: var(--accent); }
+.project-hero h1 { margin: 10px 0 4px; }
+.project-hero .tagline { color: var(--muted); font-size: 1.08rem; margin: 0 0 24px; max-width: 720px; }
+.hero-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 32px; align-items: start; }
+.hero-grid .carousel { margin-top: 0; }
+.hero-side .facts { display: block; margin: 0 0 18px; border-radius: 0; }
+.hero-side .fact { display: grid; grid-template-columns: 92px 1fr; gap: 10px; background: none; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.hero-side .fact:first-child { border-top: 1px solid var(--line); }
+.hero-side .fact dt { font-size: .8rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--muted); padding-top: 2px; }
+.hero-side .fact dd { margin: 0; font-weight: 500; font-size: .95rem; }
+.hero-side .fact.highlight { background: none; }
+.hero-side .fact.highlight dd { color: var(--ink); font-weight: 700; }
+.hero-award { margin: 0 0 12px; color: var(--accent); font-weight: 700; font-size: .92rem; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-links .btn { padding: 8px 14px; font-size: .88rem; }
+
+/* sections: plain headings, no underlines or cards */
+.about-main .content-section { margin-top: 64px; }
+.about-main .content-section > h2 { border-bottom: 0; padding-bottom: 0; display: block; margin-bottom: 14px; }
+.about-main .intro { max-width: 720px; margin: 0; }
+
+.about-main .accomplishments { display: block; margin: 0; padding-left: 20px; list-style: disc; }
+.about-main .accomplishments li { background: none; border-radius: 0; padding: 0; margin: 6px 0; font-weight: 400; }
+.about-main .accomplishments li::marker { color: var(--accent); }
+.about-main .accomplishments li strong { display: inline; color: var(--ink); font-family: inherit; font-size: inherit; margin: 0; }
+.about-main .accomplishments li strong::after { content: " \2014\00a0"; font-weight: 400; color: var(--muted); }
+
+.about-main .work-block { background: none; border: 0; border-radius: 0; padding: 0; margin-top: 26px; }
+.about-main .work-block h3 { margin-bottom: 6px; }
+.about-main .work-block ul { padding-left: 20px; }
+
+.about-main .postmortem { gap: 36px; }
+.about-main .pm-card { background: none; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 14px 0 0; }
+.about-main .pm-card h3 { font-size: 1.02rem; }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+}

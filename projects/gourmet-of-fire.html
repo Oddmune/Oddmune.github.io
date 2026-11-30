@@ -13,18 +13,10 @@
 <body data-root="../" data-page="projects">
   <header id="site-header"></header>
 
-  <!-- ===== 1. BANNER (short background image + title) ===== -->
-  <section class="banner" style="background-image: url('../assets/images/gof_field_level.jpg')">
+  <!-- ===== ON THIS PAGE (left box; top bar on small screens) ===== -->
+  <nav class="page-nav page-rail" aria-label="On this page">
     <div class="wrap">
-      <a class="back-link" href="../projects.html">&larr; All projects</a>
-      <h1>Gourmet of Fire</h1>
-      <p class="tagline">A cooking-first adventure where cooking is the reason to explore.</p>
-    </div>
-  </section>
-
-  <!-- ===== SECTION NAV (sticks under the header) ===== -->
-  <nav class="page-nav" aria-label="Project sections">
-    <div class="wrap">
+      <span class="page-nav-title">On this page</span>
       <a href="#summary">Summary</a>
       <a href="#accomplishments">Accomplishments</a>
       <a href="#what-i-did">What I Did</a>
@@ -32,43 +24,53 @@
     </div>
   </nav>
 
-  <main class="wrap">
-    <!-- ===== 2. IMAGE CAROUSEL ===== -->
-    <div class="carousel" aria-label="Gourmet of Fire screenshots">
-      <div class="carousel-track">
-        <img src="../assets/images/gof.jpg" alt="Key art">
-        <img src="../assets/images/gof_cooking_animation.jpg" alt="Cooking with the magic circle">
-        <img src="../assets/images/gof_cooking_ui.jpg" alt="Cooking UI">
-        <img src="../assets/images/gof_dialog.jpg" alt="Dialogue scene">
-        <img src="../assets/images/gof_field_level.jpg" alt="Field level">
-        <img src="../assets/images/gof_village_level.jpg" alt="Village level">
-        <img src="../assets/images/gof_in_house_level.jpg" alt="In-house level">
+  <main class="wrap about-main">
+    <!-- ===== 1. TITLE + IMAGES + FACTS ===== -->
+    <section class="project-hero">
+      <a class="back-link" href="../projects.html">&larr; All projects</a>
+      <h1>Gourmet of Fire</h1>
+      <p class="tagline">A cooking-first adventure where cooking is the reason to explore.</p>
+      <div class="hero-grid">
+      <div class="carousel" aria-label="Gourmet of Fire screenshots">
+        <div class="carousel-track">
+          <img src="../assets/images/gof.jpg" alt="Key art">
+          <img src="../assets/images/gof_cooking_animation.jpg" alt="Cooking with the magic circle">
+          <img src="../assets/images/gof_cooking_ui.jpg" alt="Cooking UI">
+          <img src="../assets/images/gof_dialog.jpg" alt="Dialogue scene">
+          <img src="../assets/images/gof_field_level.jpg" alt="Field level">
+          <img src="../assets/images/gof_village_level.jpg" alt="Village level">
+          <img src="../assets/images/gof_in_house_level.jpg" alt="In-house level">
+        </div>
       </div>
-    </div>
+        <aside class="hero-side">
+        <p class="hero-award">Excellence Award · Kyung Hee University Digital Contents Graduation Exhibition 2024</p>
+          <dl class="facts">
+          <div class="fact"><dt>Status</dt><dd>Completed</dd></div>
+          <div class="fact"><dt>Genre</dt><dd>2D Top-down Cooking Adventure</dd></div>
+          <div class="fact highlight"><dt>My Role</dt><dd>Game Designer · Programmer · Team Lead</dd></div>
+          <div class="fact"><dt>Team Size</dt><dd>2 (me + 1 artist)</dd></div>
+          <div class="fact"><dt>Duration</dt><dd>Jan – Nov 2024 (10 months)</dd></div>
+          <div class="fact"><dt>Engine</dt><dd>Unity</dd></div>
+          <div class="fact"><dt>Language</dt><dd>C#</dd></div>
+          </dl>
+          <div class="hero-links">
+          <!-- TODO: add the GitHub link to the project here (replace "#") -->
+          <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Play / Source on GitHub</a>
+          <a class="btn" href="https://odd-mune.itch.io/gourmet-of-fire" target="_blank" rel="noopener">itch.io page</a>
+          <a class="btn" href="https://www.youtube.com/watch?v=W7AT3YjdtvY" target="_blank" rel="noopener">Gameplay video</a>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-    <!-- ===== 3. SUMMARY ===== -->
-    <section class="summary project-section" id="summary">
+    <!-- ===== 2. SUMMARY ===== -->
+    <section class="content-section project-section" id="summary">
       <h2>Summary</h2>
-      <span class="award">🏆 Excellence Award · Kyung Hee University Digital Contents Graduation Exhibition 2024</span>
-      <dl class="facts">
-        <div class="fact"><dt>Genre</dt><dd>2D Top-down Cooking Adventure</dd></div>
-        <div class="fact highlight"><dt>My Role</dt><dd>Game Designer · Programmer · Team Lead</dd></div>
-        <div class="fact"><dt>Team Size</dt><dd>2 (me + 1 artist)</dd></div>
-        <div class="fact"><dt>Duration</dt><dd>Jan – Nov 2024 (10 months)</dd></div>
-        <div class="fact"><dt>Engine</dt><dd>Unity</dd></div>
-        <div class="fact"><dt>Language</dt><dd>C#</dd></div>
-      </dl>
       <p class="intro">
         The ancient flame that protects the Kingdom of Cuisine is fading. You play as the princess
         who can hear the song of fire, and leave the palace to save it. In most games cooking is a
         side feature for healing or buffs. Here, <span class="hl">cooking is the core of the adventure</span>.
       </p>
-      <div class="social-row">
-        <!-- TODO: add the GitHub link to the project here (replace "#") -->
-        <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Play / Source on GitHub</a>
-        <a class="btn" href="https://odd-mune.itch.io/gourmet-of-fire" target="_blank" rel="noopener">itch.io page</a>
-        <a class="btn" href="https://www.youtube.com/watch?v=W7AT3YjdtvY" target="_blank" rel="noopener">Gameplay video</a>
-      </div>
     </section>
 
     <!-- ===== 4. ACCOMPLISHMENTS: 3-4 key results ===== -->
@@ -116,21 +118,21 @@
       <h2>Postmortem</h2>
       <div class="postmortem">
         <div class="pm-card pm-good">
-          <h3>✅ What went well</h3>
+          <h3>What went well</h3>
           <ul>
             <li>We finished a <span class="hl">complete game</span>, not just a prototype.</li>
             <li>It won the Excellence Award at the graduation exhibition.</li>
           </ul>
         </div>
         <div class="pm-card pm-learn">
-          <h3>💡 What I learned</h3>
+          <h3>What I learned</h3>
           <ul>
             <li>My first project using C# intensively.</li>
             <li>How to set priorities: what I want to build vs. what I can build vs. what the game needs.</li>
           </ul>
         </div>
         <div class="pm-card pm-improve">
-          <h3>🔧 What I'd improve</h3>
+          <h3>What I'd improve</h3>
           <ul>
             <li>Pre-production took too long because we were inexperienced. Now I know where to focus, so I can make it shorter.</li>
           </ul>

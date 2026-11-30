@@ -13,19 +13,10 @@
 <body data-root="../" data-page="projects">
   <header id="site-header"></header>
 
-  <!-- ===== 1. BANNER ===== -->
-  <!-- TODO: add a background image: style="background-image: url('../assets/images/smorge_banner.jpg')" -->
-  <section class="banner">
+  <!-- ===== ON THIS PAGE (left box; top bar on small screens) ===== -->
+  <nav class="page-nav page-rail" aria-label="On this page">
     <div class="wrap">
-      <a class="back-link" href="../projects.html">&larr; All projects</a>
-      <h1><span class="todo">PROJECT NAME</span></h1>
-      <p class="tagline"><span class="todo">TODO: one-line pitch of the game</span></p>
-    </div>
-  </section>
-
-  <!-- ===== SECTION NAV (sticks under the header) ===== -->
-  <nav class="page-nav" aria-label="Project sections">
-    <div class="wrap">
+      <span class="page-nav-title">On this page</span>
       <a href="#summary">Summary</a>
       <a href="#accomplishments">Accomplishments</a>
       <a href="#what-i-did">What I Did</a>
@@ -33,39 +24,49 @@
     </div>
   </nav>
 
-  <main class="wrap">
-    <!-- ===== 2. IMAGE CAROUSEL ===== -->
-    <!-- TODO: replace each placeholder <div> with <img src="../assets/images/smorge_01.jpg" alt="..."> -->
-    <div class="carousel" aria-label="Screenshots">
-      <div class="carousel-track">
-        <div class="slide-placeholder">Screenshot 1</div>
-        <div class="slide-placeholder">Screenshot 2</div>
-        <div class="slide-placeholder">Screenshot 3</div>
-        <div class="slide-placeholder">Screenshot 4</div>
-        <div class="slide-placeholder">Screenshot 5</div>
+  <main class="wrap about-main">
+    <!-- ===== 1. TITLE + IMAGES + FACTS ===== -->
+    <section class="project-hero">
+      <a class="back-link" href="../projects.html">&larr; All projects</a>
+      <h1><span class="todo">PROJECT NAME</span></h1>
+      <p class="tagline"><span class="todo">TODO: one-line pitch of the game</span></p>
+      <div class="hero-grid">
+      <!-- TODO: replace each placeholder <div> with <img src="../assets/images/smorge_01.jpg" alt="..."> -->
+      <div class="carousel" aria-label="Screenshots">
+        <div class="carousel-track">
+          <div class="slide-placeholder">Screenshot 1</div>
+          <div class="slide-placeholder">Screenshot 2</div>
+          <div class="slide-placeholder">Screenshot 3</div>
+          <div class="slide-placeholder">Screenshot 4</div>
+          <div class="slide-placeholder">Screenshot 5</div>
+        </div>
       </div>
-    </div>
+        <aside class="hero-side">
+        <p class="hero-award"><span class="todo">Award / release info</span></p>
+          <dl class="facts">
+          <div class="fact"><dt>Status</dt><dd><span class="todo">Completed / In development</span></dd></div>
+          <div class="fact"><dt>Genre</dt><dd><span class="todo">TODO</span></dd></div>
+          <div class="fact highlight"><dt>My Role</dt><dd><span class="todo">TODO</span></dd></div>
+          <div class="fact"><dt>Team Size</dt><dd><span class="todo">TODO</span></dd></div>
+          <div class="fact"><dt>Duration</dt><dd><span class="todo">TODO</span></dd></div>
+          <div class="fact"><dt>Engine</dt><dd><span class="todo">TODO</span></dd></div>
+          <div class="fact"><dt>Language</dt><dd><span class="todo">TODO</span></dd></div>
+          </dl>
+          <div class="hero-links">
+          <!-- TODO: add the Epic Games Store / itch.io / GitHub links (replace "#") -->
+          <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Play</a>
+          <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-    <!-- ===== 3. SUMMARY ===== -->
-    <section class="summary project-section" id="summary">
+    <!-- ===== 2. SUMMARY ===== -->
+    <section class="content-section project-section" id="summary">
       <h2>Summary</h2>
-      <!-- Optional badge (delete if not needed): --><span class="award">🏆 <span class="todo">Award / release info</span></span>
-      <dl class="facts">
-        <div class="fact"><dt>Genre</dt><dd><span class="todo">TODO</span></dd></div>
-        <div class="fact highlight"><dt>My Role</dt><dd><span class="todo">TODO</span></dd></div>
-        <div class="fact"><dt>Team Size</dt><dd><span class="todo">TODO</span></dd></div>
-        <div class="fact"><dt>Duration</dt><dd><span class="todo">TODO</span></dd></div>
-        <div class="fact"><dt>Engine</dt><dd><span class="todo">TODO</span></dd></div>
-        <div class="fact"><dt>Language</dt><dd><span class="todo">TODO</span></dd></div>
-      </dl>
       <p class="intro">
         <span class="todo">TODO: short game introduction (5 lines max). What is the game, what does the player do, what makes it special?</span>
       </p>
-      <div class="social-row">
-        <!-- TODO: add the Epic Games Store / itch.io / GitHub links (replace "#") -->
-        <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Play</a>
-        <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
-      </div>
     </section>
 
     <!-- ===== 4. ACCOMPLISHMENTS: 3-4 key results ===== -->
@@ -97,15 +98,15 @@
       <h2>Postmortem</h2>
       <div class="postmortem">
         <div class="pm-card pm-good">
-          <h3>✅ What went well</h3>
+          <h3>What went well</h3>
           <ul><li><span class="todo">TODO</span></li></ul>
         </div>
         <div class="pm-card pm-learn">
-          <h3>💡 What I learned</h3>
+          <h3>What I learned</h3>
           <ul><li><span class="todo">TODO</span></li></ul>
         </div>
         <div class="pm-card pm-improve">
-          <h3>🔧 What I'd improve</h3>
+          <h3>What I'd improve</h3>
           <ul><li><span class="todo">TODO</span></li></ul>
         </div>
       </div>
