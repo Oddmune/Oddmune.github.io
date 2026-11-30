@@ -553,3 +553,10 @@ body.scrolled .brand-status { max-height: 0; opacity: 0; margin-top: -3px; }
 .about-main .pm-improve h3 { color: var(--accent); }
 /* real team photo keeps its own shape */
 .team-grid img.team-photo { aspect-ratio: auto; height: auto; display: block; }
+
+/* compact text-only team list */
+.team-list.team-compact { grid-template-columns: repeat(3, 1fr); gap: 0 24px; }
+.team-compact li { padding: 6px 0; }
+.team-compact a { font-size: .92rem; }
+.team-compact li > span { font-size: .8rem; }
+@media (max-width: 640px) { .team-list.team-compact { grid-template-columns: 1fr 1fr; } }
