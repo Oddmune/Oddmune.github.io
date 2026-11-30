@@ -21,6 +21,7 @@
       <a href="#accomplishments">Accomplishments</a>
       <a href="#what-i-did">What I Did</a>
       <a href="#postmortem">Postmortem</a>
+      <a href="#team">Team</a>
     </div>
   </nav>
 
@@ -34,7 +35,7 @@
       <!-- TODO: replace each placeholder <div> with <img src="../assets/images/smorge_01.jpg" alt="..."> -->
       <div class="carousel" aria-label="S'MORGE screenshots">
         <div class="carousel-track">
-          <div class="slide-placeholder">Screenshot 1</div>
+          <video src="../assets/images/smorge_cover.mp4" poster="../assets/images/smorge_cover.jpg" autoplay muted loop playsinline></video>
           <div class="slide-placeholder">Screenshot 2</div>
           <div class="slide-placeholder">Screenshot 3</div>
           <div class="slide-placeholder">Screenshot 4</div>
@@ -46,18 +47,12 @@
           <dl class="facts">
           <div class="fact"><dt>Status</dt><dd>In development</dd></div>
           <div class="fact"><dt>Genre</dt><dd>2.5D Platformer</dd></div>
-          <div class="fact highlight"><dt>My Role</dt><dd>AI &amp; UI Programmer · Mallow Voice Actress</dd></div>
+          <div class="fact highlight"><dt>My Role</dt><dd>Gameplay, AI &amp; UI Programmer · Mallow Voice Actress</dd></div>
           <div class="fact"><dt>Team Size</dt><dd>6</dd></div>
           <div class="fact"><dt>Duration</dt><dd>Jun – Dec 2026 (5 months)</dd></div>
           <div class="fact"><dt>Engine</dt><dd>Unity</dd></div>
           <div class="fact"><dt>Language</dt><dd>C#</dd></div>
           </dl>
-          <div class="hero-links">
-          <!-- TODO: replace "#" with the real link -->
-          <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Epic Games Store</a>
-          <!-- TODO: replace "#" with the real link -->
-          <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
-          </div>
         </aside>
       </div>
     </section>
@@ -73,7 +68,7 @@
       <h2>Accomplishments</h2>
       <ul class="accomplishments">
         <li><strong>Epic Games Store</strong>Our team is preparing to release the game on the Epic Games Store</li>
-        <li><strong>Mallow AI</strong>Built the Mallow AI with a finite state machine</li>
+        <li><strong>All Mallow systems</strong>Built every Mallow interaction and management system: AI, spawning, and how they react to hazards and the player</li>
         <li><strong>Tools for designers</strong>Level designers tune the Mallows by themselves in the Inspector</li>
         <li><strong>All of the UI</strong>Made the mockups and programmed every UI screen</li>
       </ul>
@@ -83,24 +78,46 @@
     <section class="content-section project-section" id="what-i-did">
       <h2>What I Did</h2>
       <div class="work-block">
-        <h3>Mallow AI</h3>
+        <h3>Mallow AI &amp; Following</h3>
         <ul>
-          <li>Managed the Mallow AI states with an <span class="key">FSM (finite state machine)</span>.</li>
-          <li>Used <span class="key">NavMesh Agent</span> so the Mallows follow the player well. I also managed the NavMesh Surface and baked it in every level.</li>
+          <li>Built the Mallow <span class="key">state machine (FSM)</span>.</li>
+          <li>Used <span class="key">NavMesh Agent</span> so the Mallows follow the player anytime, anywhere.</li>
+          <li>Managed the NavMesh Surface and baked it in every level.</li>
         </ul>
       </div>
       <div class="work-block">
-        <h3>Interactions &amp; Feedback</h3>
+        <h3>Mallow Spawn &amp; Count System</h3>
         <ul>
-          <li>Programmed how the Mallows <span class="hl">react to the hazards and objects</span> in the level, in many different situations.</li>
-          <li>Worked with the artists to decide when and how each Mallow animation and VFX plays, then hooked them up.</li>
+          <li>Built the spawn system. A level can have <span class="key">up to 15 Mallows</span>.</li>
+          <li>Decided which states count as part of the flock on the HUD counter, and despawned Mallows that fall too far behind.</li>
+          <li>This kept the Mallow counter <span class="hl">smooth and out of the player&rsquo;s way</span>. It was the hardest part of the project for me.</li>
+        </ul>
+      </div>
+      <div class="work-block">
+        <h3>Mallow Interactions</h3>
+        <ul>
+          <li>Programmed how the Mallows react to <span class="key">hazards</span> and objects in the level.</li>
+          <li>Programmed how the Mallows and the player interact, like <span class="key">bouncing</span> when the player jumps on them.</li>
+        </ul>
+      </div>
+      <div class="work-block">
+        <h3>Animation &amp; VFX</h3>
+        <ul>
+          <li>Built the Mallow <span class="key">animator</span> so the animations from our artists play at the right time.</li>
+          <li>Added the VFX that come from the Mallows. I decided with the artists when and how each one plays.</li>
+        </ul>
+      </div>
+      <div class="work-block">
+        <h3>Tutorial</h3>
+        <ul>
+          <li>Built the <span class="key">Wizard Mallow tutorial system</span>.</li>
+          <li>Made prefabs that place preset Mallows for the tutorial.</li>
         </ul>
       </div>
       <div class="work-block">
         <h3>Tools for Level Designers</h3>
         <ul>
           <li>Made <span class="key">Inspector tools</span> so level designers can tune the Mallows <span class="hl">without asking a programmer</span>: speed, jump power, how much they bounce when the player jumps on them, and how far they follow the player and when they stop.</li>
-          <li>Made preset Mallow prefabs for the tutorial levels.</li>
         </ul>
       </div>
       <div class="work-block">
@@ -108,11 +125,11 @@
         <ul>
           <li>Made the mockups for <span class="key">every UI screen</span>, then programmed them in Unity, including the tutorial UI.</li>
         </ul>
-        <p class="credit">UI visual art by teammate Rodrigo.</p>
       </div>
       <div class="work-block">
-        <h3>Voice</h3>
+        <h3>Build Master &amp; Voice</h3>
         <ul>
+          <li>As the build master, I made and managed the game builds.</li>
           <li>Voiced the Mallows.</li>
         </ul>
       </div>
@@ -131,8 +148,9 @@
         <div class="pm-card pm-learn">
           <h3>What I learned</h3>
           <ul>
-            <li>It was my first time doing AI programming. It was hard at first, but I learned a lot.</li>
-            <li>I also learned a lot about how to work on UI programming.</li>
+            <li>This was a dense project, and I learned a lot from it, like the <span class="hl">day-to-day workflow</span> with artists and level designers.</li>
+            <li>It was my first time really feeling a team culture, like sharing our progress in daily stand-ups.</li>
+            <li>I was the build master, so I also learned a lot about making and managing builds.</li>
           </ul>
         </div>
         <div class="pm-card pm-improve">
@@ -141,6 +159,22 @@
             <li>If I had more time, I would refactor my code to make it cleaner and simpler.</li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. TEAM: photo + credits (names link to LinkedIn) ===== -->
+    <section class="content-section project-section" id="team">
+      <h2>Team</h2>
+      <div class="team-grid">
+        <img class="team-photo" src="../assets/images/smorge_team.jpg" alt="The S'MORGE team">
+        <ul class="team-list">
+          <li><a href="https://www.linkedin.com/in/jason-yang-b47208310/" target="_blank" rel="noopener">Jason Yang</a><span>PM &amp; VFX</span></li>
+          <li><a href="https://www.linkedin.com/in/keaton-boldt-5008b9447/" target="_blank" rel="noopener">Keaton Boldt</a><span>Level Designer</span></li>
+          <li><a href="https://www.linkedin.com/in/alejandrogilgallego/" target="_blank" rel="noopener">Alejandro Gil Gallego</a><span>Gameplay Programmer</span></li>
+          <li><a href="https://www.linkedin.com/in/ellie-song-7aa125350/" target="_blank" rel="noopener">Ellie (Mingyeom) Song</a><span>Gameplay, AI &amp; UI Programmer, Mallow Voice Actress</span></li>
+          <li><a href="https://www.linkedin.com/in/rodrigo-maga%C3%B1a-varela-aa7398395/" target="_blank" rel="noopener">Rodrigo Magana</a><span>Character &amp; UI, Technical Artist</span></li>
+          <li><a href="https://www.linkedin.com/in/kassidy-meding-1657902a7/" target="_blank" rel="noopener">Kassidy Meding</a><span>Environment Artist</span></li>
+        </ul>
       </div>
     </section>
 
