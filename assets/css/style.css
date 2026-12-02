@@ -312,7 +312,7 @@ body.scrolled .brand-status { max-height: 0; opacity: 0; margin-top: -3px; }
 .about-lead { font-size: 1.15rem; }
 .focus-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 0; }
 .focus span { line-height: 1.55; display: block; }
-.focus { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.focus { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; }
 .focus strong { display: block; color: var(--accent); font-family: var(--font-head); font-size: 1.05rem; margin-bottom: 4px; }
 .focus span { color: var(--muted); font-size: .93rem; }
 .info-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
@@ -560,3 +560,20 @@ body.scrolled .brand-status { max-height: 0; opacity: 0; margin-top: -3px; }
 .team-compact a { font-size: .92rem; }
 .team-compact li > span { font-size: .8rem; }
 @media (max-width: 640px) { .team-list.team-compact { grid-template-columns: 1fr 1fr; } }
+
+/* What I Do: proof links at the bottom of each card */
+.focus-proof { margin: auto 0 0; padding-top: 12px; font-size: .85rem; color: var(--muted); }
+.focus-proof a { color: var(--accent); font-weight: 600; }
+/* Beyond Work: single column, keep line length readable */
+.beyond-work p { max-width: 68ch; margin: 0 0 14px; }
+
+/* Video slides inside project carousels */
+.carousel-track video.slide-player { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.carousel.on-video .carousel-dots { bottom: 58px; transition: bottom .2s; }
+
+/* Project hero: YouTube video on the left (no autoplay) */
+.hero-video { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.hero-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Screenshot carousel, placed between the hero and Summary */
+.project-gallery { margin: 48px 0 0; max-width: 720px; }
+.project-gallery .carousel { margin-top: 0; }

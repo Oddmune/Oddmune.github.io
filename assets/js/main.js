@@ -14,7 +14,7 @@ const SITE = {
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/ellie-song-7aa125350/", icon: "linkedin" },
     { label: "GitHub",   url: "https://github.com/oddmune",                          icon: "github" },
-    { label: "itch.io",  url: "https://odd-mune.itch.io/",                           icon: "game" },
+    { label: "itch.io",  url: "https://oddmune.itch.io/",                           icon: "game" },
     { label: "ECO",      url: "https://welcome.vfs.com/creative/@gd82mingyeom",       icon: "vfs" },
   ],
   nav: [
@@ -176,6 +176,27 @@ function setupCarousel(el) {
     track.style.transform = `translateX(${-pos * 100}%)`;
     const real = (pos - 1 + count) % count;
     [...dots.children].forEach((d, n) => d.classList.toggle("on", n === real));
+    syncVideos(animate);
+    // lift the dots above the video control bar when a video slide is showing
+    const cur = track.children[pos];
+    el.classList.toggle("on-video", !!cur && (cur.matches("video[controls]") || !!cur.querySelector("video[controls]")));
+  }
+  // data-start="10": skip the logo intro and loop back to that point (instead of the loop attribute)
+  track.querySelectorAll("video[data-start]").forEach(v => {
+    const start = parseFloat(v.dataset.start) || 0;
+    const jump = () => { if (v.currentTime < start) v.currentTime = start; };
+    if (v.readyState >= 1) jump(); else v.addEventListener("loadedmetadata", jump, { once: true });
+    v.addEventListener("ended", () => { v.currentTime = start; v.play().catch(() => {}); });
+  });
+  // Only the video on the visible slide plays; others (and clones) pause
+  function syncVideos(animate) {
+    [...track.children].forEach((child, i) => {
+      const vids = child.matches("video") ? [child] : [...child.querySelectorAll("video")];
+      vids.forEach(v => {
+        if (i !== pos) { v.pause(); return; }
+        if (!animate && (v.hasAttribute("autoplay") || "autoplay" in v.dataset)) v.play().catch(() => {});
+      });
+    });
   }
   function move(p) {
     if (moving || count < 2) return;
@@ -193,7 +214,15 @@ function setupCarousel(el) {
 
   // swipe on phones / tablets
   let startX = null;
-  el.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener("touchstart", e => {
+    // don't swipe while using a video's control bar
+    const t = e.target;
+    if (t.matches && t.matches("video[controls]")) {
+      const r = t.getBoundingClientRect();
+      if (e.touches[0].clientY > r.bottom - r.height * 0.25) { startX = null; return; }
+    }
+    startX = e.touches[0].clientX;
+  }, { passive: true });
   el.addEventListener("touchend", e => {
     if (startX === null) return;
     const dx = e.changedTouches[0].clientX - startX;
